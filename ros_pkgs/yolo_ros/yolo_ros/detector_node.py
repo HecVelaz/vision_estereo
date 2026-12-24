@@ -80,7 +80,7 @@ class DetectorNode(Node):
             salida.detections.append(d)
         self.pub_det.publish(salida)
 
-        if self.anotada:
+        if self.anotada and self.pub_img.get_subscription_count() > 0:
             anotada = self.bridge.cv2_to_imgmsg(r.plot(), encoding='bgr8')
             anotada.header = msg.header
             self.pub_img.publish(anotada)
